@@ -43,3 +43,21 @@ Use the following template when a new incident occurs.
 ## 5. Lessons Learned
 
 Lessons learned and preventive actions will be added as incidents are investigated and resolved.
+
+## 2026-11-26 — Unexpected pickup years in Bronze
+
+**Issue:** The Bronze table contains 8 records with pickup years outside the expected January–March 2026 project period.
+
+**Findings:**
+- 1 record has a pickup date in 2008 and a drop-off date in 2009.
+- 1 record has a pickup date in 2009.
+- 6 records have pickup dates on December 31, 2025.
+- Among the 2025 records, 2 have matching pickup timestamps with opposite fare amounts, suggesting a possible fare reversal or adjustment.
+
+**Decision:**
+- Preserve all records in Bronze.
+- Investigate and document unexpected dates.
+- Exclude records outside the project reporting period from Silver, using an explicit date-range rule.
+- Do not remove records from Bronze merely because their fares are negative.
+
+**Status:** Investigated; Silver quality rules to be implemented.
