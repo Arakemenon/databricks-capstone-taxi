@@ -84,3 +84,56 @@ Lessons learned and preventive actions will be added as incidents are investigat
 **Verification:** The date filter returns 11,077,196 records, matching the expected January, February, and March 2026 data.
 
 **Status:** Investigated; date filter verified.
+
+## 2026-11-26 — Unexpected dates and invalid trip distances
+
+### Issue
+
+The Bronze table `workspace.taxi.bronze_yellow_trips` contains records outside the expected January–March 2026 project period and records with suspicious trip distances.
+
+### Findings
+
+**Unexpected pickup dates:**
+- 1 record from December 2008.
+- 1 record from January 2009.
+- 6 records from December 2025.
+- 2 records from April 2026.
+
+A total of 10 records are outside the project period.
+
+**Trip-distance quality:**
+- 370,198 records have zero trip distance.
+- 0 records have negative trip distance.
+- 1,883 records have trip distance greater than 50 miles.
+- 495 records have trip distance greater than 100 miles.
+- 312 records have trip distance greater than 500 miles.
+- Maximum reported trip distance is 328,522.2 miles.
+
+The longest-distance records have unusually large distances compared with their trip durations and fare amounts, indicating likely invalid distance values.
+
+### Investigation
+
+- Queried pickup years and months.
+- Inspected records with unexpected pickup dates.
+- Inspected the 20 longest trips.
+- Calculated the expected row count after applying the proposed date and distance filters.
+
+### Decisions
+
+- Preserve all original records in Bronze.
+- Filter Silver to pickup timestamps from January 1, 2026 (inclusive) to April 1, 2026 (exclusive).
+- Exclude zero-distance trips from the cleaned Silver table.
+- Exclude trips with distances greater than 100 miles from the cleaned Silver table.
+- Treat the 100-mile threshold as a project-specific quality rule, not an official TLC rule.
+
+### Verification
+
+- Date-filtered records: 11,077,196.
+- Records after applying the distance rule: 10,706,503.
+- Cleaned Silver table: `workspace.taxi.silver_yellow_trips`.
+
+The cleaned Silver table contains 10,706,503 records.
+
+### Status
+
+Investigated and applied to Silver. Bronze remains unchanged.
