@@ -290,3 +290,41 @@ No additional transformation was applied. Both fields remain unchanged, and thei
 **Rule**
 
 This relationship is documented as a data-quality observation. It should not be treated as proof of the cause of the missing values.
+
+### 2026-11-27 — Payment type 0 in Silver
+
+**Finding**
+
+Payment-type profiling found the following values:
+
+| Payment type | Rows |
+|---:|---:|
+| 0 | 2,784,602 |
+| 1 | 6,855,075 |
+| 2 | 917,394 |
+| 3 | 32,637 |
+| 4 | 116,790 |
+| **Total** | **10,706,498** |
+
+A cross-check confirmed that all payment type 0 records have both `passenger_count` and `store_and_fwd_flag` missing.
+
+No records with payment types 1–4 have either of those fields missing.
+
+**Decision**
+
+Payment type 0 records were retained because they may still be useful for analyses that do not depend on a known payment method.
+
+**Action taken**
+
+Added the `payment_type_quality_flag` column to `workspace.taxi.silver_yellow_trips`.
+
+Records were assigned one of these values:
+
+- `UNKNOWN_PAYMENT_TYPE`
+- `OK`
+
+No rows were removed and no original payment-type values were changed.
+
+**Rule**
+
+This is a project-specific quality classification. Gold analyses that require a known payment method should exclude or separately report payment type 0.
