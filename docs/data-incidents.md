@@ -230,3 +230,37 @@ No rows were removed and no passenger-count values were changed.
 **Rule**
 
 This is a project-specific data-quality classification. Gold analyses involving passenger counts should decide whether to exclude missing or zero values based on the business question.
+
+### 2026-11-27 — Missing store-and-forward flags in Silver
+
+**Finding**
+
+Profiling `store_and_fwd_flag` found:
+
+| Value | Rows |
+|---|---:|
+| `N` | 7,913,220 |
+| `Y` | 8,676 |
+| Missing (`NULL`) | 2,784,602 |
+| **Total Silver rows** | **10,706,498** |
+
+The number of missing values matches the missing passenger-count total. This suggests the fields may be missing together in some records, but this has not yet been verified.
+
+**Decision**
+
+All records were retained because missing store-and-forward information does not necessarily make a trip unusable for fare, distance, or other analyses.
+
+**Action taken**
+
+Added the `store_and_fwd_quality_flag` column to `workspace.taxi.silver_yellow_trips`.
+
+Records were assigned one of these values:
+
+- `MISSING_STORE_AND_FWD_FLAG`
+- `OK`
+
+No rows were removed and no original values were changed.
+
+**Rule**
+
+This is a project-specific data-quality classification. Analyses that require store-and-forward information should account for missing values.
