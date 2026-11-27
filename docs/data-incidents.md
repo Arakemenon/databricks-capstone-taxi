@@ -137,3 +137,26 @@ The cleaned Silver table contains 10,706,503 records.
 ### Status
 
 Investigated and applied to Silver. Bronze remains unchanged.
+
+### Timestamp quality findings
+
+**Issue:** Some trips have invalid or zero-duration timestamps.
+
+**Findings:**
+- 5 records have drop-off timestamps earlier than pickup timestamps.
+- 131,170 records have identical pickup and drop-off timestamps.
+- All 131,170 zero-duration records have positive trip distances and positive total fares.
+
+**Investigation:** Inspected all 5 records with drop-off before pickup and profiled the zero-duration records.
+
+**Decision:**
+- Exclude trips where drop-off is before pickup from Silver.
+- Retain zero-duration trips in Silver for now because they have positive distance and fare.
+- Exclude zero-duration trips from duration- and speed-based analysis where appropriate.
+- Preserve all original records in Bronze.
+
+**Verification:**
+- Expected Silver rows after timestamp filtering: 10,706,498.
+- Final Silver row count: 10,706,498.
+
+**Status:** Investigated and applied to Silver.
