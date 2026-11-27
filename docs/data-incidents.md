@@ -195,3 +195,38 @@ No rows were removed and no fare amounts were changed.
 **Rule**
 
 This is a project-specific data-quality classification, not an official NYC TLC rule. Gold-layer analyses may apply additional business rules depending on the question being answered.
+
+### 2026-11-27 — Missing and zero passenger counts in Silver
+
+**Finding**
+
+Passenger-count profiling found missing and zero values in the Silver table.
+
+| Quality category | Rows |
+|---|---:|
+| Missing passenger count | 2,784,602 |
+| Zero passenger count | 38,714 |
+| Positive passenger count | 7,883,182 |
+| **Total Silver rows** | **10,706,498** |
+
+No negative passenger counts were found. The maximum passenger count was 8.
+
+**Decision**
+
+Missing and zero passenger counts were retained because these records may still be useful for analyses that do not depend on passenger count.
+
+**Action taken**
+
+Added the `passenger_count_quality_flag` column to `workspace.taxi.silver_yellow_trips`.
+
+Records were assigned one of these values:
+
+- `MISSING_PASSENGER_COUNT`
+- `ZERO_PASSENGER_COUNT`
+- `OK`
+
+No rows were removed and no passenger-count values were changed.
+
+**Rule**
+
+This is a project-specific data-quality classification. Gold analyses involving passenger counts should decide whether to exclude missing or zero values based on the business question.
