@@ -160,3 +160,38 @@ Investigated and applied to Silver. Bronze remains unchanged.
 - Final Silver row count: 10,706,498.
 
 **Status:** Investigated and applied to Silver.
+
+### 2026-11-27 — Negative and zero fare amounts in Silver
+
+**Finding**
+
+During Silver-layer fare profiling, some records were found with negative or zero `fare_amount` and/or `total_amount` values.
+
+The quality check identified:
+
+| Quality category | Rows |
+|---|---:|
+| Negative fare or total | 81,482 |
+| Zero fare or total, with no negative amount | 4,786 |
+| Positive fare and total | 10,620,230 |
+| **Total Silver rows** | **10,706,498** |
+
+**Decision**
+
+These records were retained in Silver because negative amounts may represent adjustments or other transaction types. Their exact meaning has not been established.
+
+**Action taken**
+
+Added the `fare_quality_flag` column to `workspace.taxi.silver_yellow_trips`.
+
+Records were assigned one of these values:
+
+- `NEGATIVE_FARE_OR_TOTAL`
+- `ZERO_FARE_OR_TOTAL`
+- `OK`
+
+No rows were removed and no fare amounts were changed.
+
+**Rule**
+
+This is a project-specific data-quality classification, not an official NYC TLC rule. Gold-layer analyses may apply additional business rules depending on the question being answered.
