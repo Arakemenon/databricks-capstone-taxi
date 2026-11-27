@@ -264,3 +264,29 @@ No rows were removed and no original values were changed.
 **Rule**
 
 This is a project-specific data-quality classification. Analyses that require store-and-forward information should account for missing values.
+
+### 2026-11-27 — Passenger count and store-and-forward missing values overlap
+
+**Finding**
+
+A cross-check confirmed that missing values in `passenger_count` and `store_and_fwd_flag` occur on exactly the same Silver records.
+
+| Category | Rows |
+|---|---:|
+| Both fields missing | 2,784,602 |
+| Only passenger count missing | 0 |
+| Only store-and-forward flag missing | 0 |
+| Neither field missing | 7,921,896 |
+| **Total Silver rows** | **10,706,498** |
+
+**Interpretation**
+
+The two fields appear to be missing together in a common subset of records. The reason for this pattern has not been established.
+
+**Action taken**
+
+No additional transformation was applied. Both fields remain unchanged, and their existing quality flags are retained.
+
+**Rule**
+
+This relationship is documented as a data-quality observation. It should not be treated as proof of the cause of the missing values.
